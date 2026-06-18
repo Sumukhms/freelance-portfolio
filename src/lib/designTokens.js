@@ -40,9 +40,9 @@ export const TYPOGRAPHY = {
     code: 1.4,
   },
   letterSpacing: {
-    headlines: '-0.5px',
-    body: '0px',
-    caps: '1px',
+    headlines: '-1.5px', // Tighter, cinematic tracking
+    body: '0.2px',       // Slightly looser for readability
+    caps: '2px',         // Wide tracking for small caps
   },
 };
 
@@ -82,16 +82,19 @@ export const DARK_LUXURY = {
   spacing: SPACING,
   radius: BORDERS.radius,
   borders: {
-    light: '1px solid rgba(255, 255, 255, 0.1)',
-    medium: '1px solid rgba(255, 255, 255, 0.2)',
+    // Instead of jagged solid borders, we use inset box-shadows for a flawless premium edge
+    light: 'inset 0 0 0 1px rgba(255, 255, 255, 0.05)',
+    medium: 'inset 0 0 0 1px rgba(255, 255, 255, 0.15)',
+    glow: 'inset 0 0 0 1px rgba(0, 229, 255, 0.3)',
   },
   shadows: {
+    // Multi-layered smooth drop shadows
     xs: '0 1px 2px rgba(0,0,0,0.3)',
-    sm: '0 4px 6px rgba(0,0,0,0.2)',
-    md: '0 8px 16px rgba(0,0,0,0.3)',
-    lg: '0 16px 32px rgba(0,0,0,0.4)',
-    xl: '0 24px 48px rgba(0,0,0,0.5)',
-    glow: '0 0 20px rgba(0,229,255,0.3)',
+    sm: '0 4px 6px -1px rgba(0,0,0,0.4), 0 2px 4px -1px rgba(0,0,0,0.2)',
+    md: '0 10px 15px -3px rgba(0,0,0,0.5), 0 4px 6px -2px rgba(0,0,0,0.3)',
+    lg: '0 20px 25px -5px rgba(0,0,0,0.6), 0 10px 10px -5px rgba(0,0,0,0.4)',
+    xl: '0 30px 60px -12px rgba(0,0,0,0.8), 0 18px 36px -18px rgba(0,0,0,0.6)',
+    glow: '0 0 20px rgba(0,229,255,0.3), 0 0 40px rgba(0,229,255,0.1)',
   },
   colors: {
     bg: {

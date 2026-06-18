@@ -13,6 +13,10 @@ import {
   Timeline,
   Button,
   GradientText,
+  LightboxGallery,
+  VideoPlayer,
+  ArchitectureDiagram,
+  CodeSnippet,
 } from '@/components/componentLibrary';
 import { DARK_LUXURY, WARM_EDITORIAL, VIBRANT_GRADIENT } from '@/lib/designTokens';
 
@@ -224,26 +228,33 @@ export default function CaseStudyTemplate({ project }) {
         </Grid>
       </Section>
 
+      {/* SYSTEM ARCHITECTURE */}
+      {project.architecture && project.architecture.length > 0 && (
+        <Section theme={theme} title="System Architecture">
+          <ArchitectureDiagram nodes={project.architecture} theme={theme} />
+        </Section>
+      )}
+
+      {/* CODE SHOWCASE */}
+      {project.codeSnippets && project.codeSnippets.length > 0 && (
+        <Section theme={theme} title="Under the Hood">
+          {project.codeSnippets.map((snippet, i) => (
+            <CodeSnippet key={i} snippet={snippet} theme={theme} />
+          ))}
+        </Section>
+      )}
+
+      {/* VIDEO DEMO */}
+      {project.videoUrl && (
+        <Section theme={theme} title="Project Demo">
+          <VideoPlayer theme={theme} url={project.videoUrl} />
+        </Section>
+      )}
+
       {/* GALLERY */}
       {project.gallery && project.gallery.length > 0 && (
         <Section theme={theme} title="Gallery">
-          <Grid theme={theme} columns={2}>
-            {project.gallery.map((image, i) => (
-              <div
-                key={i}
-                style={{
-                  width: '100%',
-                  height: '400px',
-                  backgroundImage: `url(${image})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  borderRadius: theme.radius.lg,
-                  border: theme.borders.light,
-                  overflow: 'hidden',
-                }}
-              />
-            ))}
-          </Grid>
+          <LightboxGallery images={project.gallery} theme={theme} />
         </Section>
       )}
 

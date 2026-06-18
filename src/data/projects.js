@@ -26,6 +26,34 @@ export const PROJECTS_DATA = {
       'Handling concurrent orders required robust database aggregation pipelines.',
     ],
     nextSteps: 'Implementing an advanced recommendation engine based on user order history.',
+    architecture: [
+      { id: 'client', label: 'React Client', icon: '🌐' },
+      { id: 'api', label: 'Express API Gateway', icon: '⚡' },
+      { id: 'socket', label: 'Socket.IO Server', icon: '🔄' },
+      { id: 'db', label: 'MongoDB Replica', icon: '🗄️' },
+    ],
+    codeSnippets: [
+      {
+        title: 'Real-time Order Tracking (Socket.IO)',
+        language: 'javascript',
+        code: `// Server-side Socket Event Handling
+io.on('connection', (socket) => {
+  socket.on('join_order_room', (orderId) => {
+    socket.join(orderId);
+    console.log(\`User joined order room: \${orderId}\`);
+  });
+
+  socket.on('update_location', async (data) => {
+    // Broadcast courier location exclusively to the order room
+    io.to(data.orderId).emit('location_updated', {
+      lat: data.lat,
+      lng: data.lng,
+      timestamp: Date.now()
+    });
+  });
+});`
+      }
+    ],
     livePreview: 'https://quickcart-webstore.vercel.app/',
     github: 'https://github.com/Sumukhms/quickcart',
     heroImage: '/images/quickcart.png',
@@ -57,6 +85,29 @@ export const PROJECTS_DATA = {
       'Structuring educational content requires deeply nested but easily queryable database schemas.',
     ],
     nextSteps: 'Integrating video streaming capabilities and progress tracking analytics.',
+    architecture: [
+      { id: 'frontend', label: 'Next.js App Router', icon: '🚀' },
+      { id: 'auth', label: 'NextAuth.js', icon: '🔐' },
+      { id: 'cms', label: 'Headless CMS', icon: '📝' },
+    ],
+    codeSnippets: [
+      {
+        title: 'Dynamic Content Routing',
+        language: 'javascript',
+        code: `export async function generateStaticParams() {
+  const courses = await fetchCourses();
+  
+  return courses.map((course) => ({
+    slug: course.slug,
+  }));
+}
+
+export default async function CoursePage({ params }) {
+  const data = await getCourseContent(params.slug);
+  return <CourseViewer initialData={data} />;
+}`
+      }
+    ],
     livePreview: 'https://edugram-web.vercel.app',
     github: 'https://github.com/Sumukhms/edugram',
     heroImage: '/images/edugram.png',

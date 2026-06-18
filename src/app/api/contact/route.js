@@ -21,12 +21,19 @@ export async function POST(request) {
     // send mail with defined transport object
     let info = await transporter.sendMail({
       from: `"${data.name}" <${data.email}>`, // sender address
-      to: "you@yoursoftwarestudio.com", // list of receivers
-      subject: "New Contact Form Submission", // Subject line
-      text: data.message, // plain text body
-      html: `<p><strong>Name:</strong> ${data.name}</p>
-             <p><strong>Email:</strong> ${data.email}</p>
-             <p><strong>Message:</strong><br/>${data.message}</p>`, // html body
+      to: "sumukhms.25@gmail.com", // list of receivers
+      subject: `New Project Inquiry from ${data.name}`, // Subject line
+      text: `Budget: ${data.budget}\nTimeline: ${data.timeline}\n\nProject Scope:\n${data.description}`, // plain text body
+      html: `
+        <h2>New Project Inquiry</h2>
+        <p><strong>Name:</strong> ${data.name}</p>
+        <p><strong>Email:</strong> ${data.email}</p>
+        <p><strong>Budget:</strong> ${data.budget}</p>
+        <p><strong>Timeline:</strong> ${data.timeline}</p>
+        <hr />
+        <h3>Project Scope</h3>
+        <p>${data.description}</p>
+      `, // html body
     });
 
     console.log("Message sent: %s", info.messageId);

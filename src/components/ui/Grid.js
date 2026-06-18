@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 export const Grid = ({ children, theme, columns = 2, gap = 'xl', style, ...props }) => {
   const baseStyle = {
     display: 'grid',
-    gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${columns === 4 ? '200px' : columns === 3 ? '280px' : '350px'}), 1fr))`,
+    gridTemplateColumns: `repeat(auto-fit, minmax(${columns === 4 ? '200px' : '280px'}, 1fr))`,
     gap: theme.spacing[gap] || gap,
     width: '100%',
     ...style,

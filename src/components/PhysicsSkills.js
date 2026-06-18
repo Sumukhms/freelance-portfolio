@@ -80,6 +80,7 @@ function SkillBlock({ position, text, color }) {
       colliders="cuboid" 
       restitution={0.6} 
       friction={0.2}
+      enabledRotations={[false, true, false]}
     >
       <group 
         onPointerOver={handlePointerOver} 
@@ -111,8 +112,26 @@ function SkillBlock({ position, text, color }) {
           />
         </mesh>
 
-        {/* Floating 3D Text on the Face */}
+        {/* Floating 3D Text on the Front */}
         <Center position={[0, 0, 0.51]}>
+          <Text3D
+            font="/fonts/helvetiker_bold.typeface.json"
+            size={0.4}
+            height={0.05}
+            curveSegments={12}
+            bevelEnabled
+            bevelThickness={0.02}
+            bevelSize={0.01}
+            bevelOffset={0}
+            bevelSegments={3}
+          >
+            {text}
+            <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.8} />
+          </Text3D>
+        </Center>
+
+        {/* Floating 3D Text on the Back (so it's always readable if it spins) */}
+        <Center position={[0, 0, -0.51]} rotation={[0, Math.PI, 0]}>
           <Text3D
             font="/fonts/helvetiker_bold.typeface.json"
             size={0.4}

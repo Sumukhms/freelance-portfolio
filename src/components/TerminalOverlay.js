@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
+import { PROJECTS_DATA } from '@/data/projects';
 
 export function TerminalOverlay() {
   const router = useRouter();
@@ -54,7 +55,7 @@ export function TerminalOverlay() {
       const newHistory = [...history, { type: 'input', text: `guest@sumukh.dev:~$ ${input}` }];
       
       if (cmd === 'help') {
-        newHistory.push({ type: 'output', text: 'Available commands:\n  whoami    - Display developer info\n  projects  - List all projects\n  cd <dir>  - Navigate to a project (e.g., cd quickcart)\n  contact   - Display contact info\n  clear     - Clear terminal\n  exit      - Close terminal' });
+        newHistory.push({ type: 'output', text: 'Available commands:\n  whoami    - Display developer info\n  projects  - List all projects\n  cd <dir>  - Navigate to a project (e.g., cd quickcart)\n  hire      - Start a project inquiry\n  client    - Access client portal\n  fetch api/projects/<id> - Fetch project data via simulated API\n  devmode on/off - Toggle performance metrics\n  contact   - Display contact info\n  clear     - Clear terminal\n  exit      - Close terminal' });
       } else if (cmd === 'whoami') {
         newHistory.push({ type: 'output', text: 'Sumukh M S - Full Stack Developer. Currently building scalable systems and immersive web experiences.' });
       } else if (cmd === 'projects' || cmd === 'ls' || cmd === 'ls projects') {
@@ -82,6 +83,27 @@ export function TerminalOverlay() {
         } else {
           newHistory.push({ type: 'error', text: `cd: no such project: ${target}` });
         }
+      } else if (cmd === 'hire' || cmd === 'client') {
+        newHistory.push({ type: 'output', text: 'Redirecting to Client Management Suite...' });
+        setTimeout(() => {
+          router.push('/client');
+          setIsOpen(false);
+        }, 500);
+      } else if (cmd.startsWith('fetch api/projects/')) {
+        const target = cmd.split('fetch api/projects/')[1];
+        if (PROJECTS_DATA[target]) {
+          newHistory.push({ type: 'output', text: `HTTP/1.1 200 OK\nContent-Type: application/json\n\n${JSON.stringify(PROJECTS_DATA[target], null, 2)}` });
+        } else {
+          newHistory.push({ type: 'error', text: `HTTP/1.1 404 Not Found\n{"error": "Project ${target} not found"}` });
+        }
+      } else if (cmd === 'devmode on') {
+        localStorage.setItem('devMode', 'true');
+        window.dispatchEvent(new Event('devModeToggle'));
+        newHistory.push({ type: 'output', text: 'Developer Mode ENABLED.\nLive WebGL performance metrics are now active.' });
+      } else if (cmd === 'devmode off') {
+        localStorage.setItem('devMode', 'false');
+        window.dispatchEvent(new Event('devModeToggle'));
+        newHistory.push({ type: 'output', text: 'Developer Mode DISABLED.' });
       } else if (cmd === 'contact') {
         newHistory.push({ type: 'output', text: 'GitHub: github.com/Sumukhms\nLinkedIn: linkedin.com/in/sumukh-m-s-04a1aa25b/\nEmail: contact@sumukh.dev' });
       } else if (cmd === 'clear') {

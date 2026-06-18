@@ -8,3 +8,7 @@ export { StatBox } from './ui/StatBox';
 export { Timeline } from './ui/Timeline';
 export { ProjectCard } from './ui/ProjectCard';
 export { GradientText } from './ui/GradientText';
+export { LightboxGallery } from './ui/LightboxGallery';
+export { VideoPlayer } from './ui/VideoPlayer';
+export { ArchitectureDiagram } from './ui/ArchitectureDiagram';
+export { CodeSnippet } from './ui/CodeSnippet';

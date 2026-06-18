@@ -14,7 +14,8 @@ import {
   Sparkles,
   Html,
   Preload,
-  useCursor
+  useCursor,
+  StatsGl
 } from '@react-three/drei';
 import * as THREE from 'three';
 import { useRouter } from 'next/navigation';
@@ -763,16 +764,34 @@ function Overlay({ introState }) {
 // --- MAIN COMPONENT ---
 export default function SystemsCore() {
   const [introState, setIntroState] = useState('booting'); 
+  const [devMode, setDevMode] = useState(false);
 
   useEffect(() => {
+    // Reset window scroll to fix ScrollControls calculation on back navigation
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+      setDevMode(localStorage.getItem('devMode') === 'true');
+    }
+
+    // Listen for toggle events from Terminal
+    const handleDevModeToggle = () => {
+      setDevMode(localStorage.getItem('devMode') === 'true');
+    };
+
+    window.addEventListener('devModeToggle', handleDevModeToggle);
+
     const timer = setTimeout(() => {
       setIntroState('flying');
     }, 100);
-    return () => clearTimeout(timer);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('devModeToggle', handleDevModeToggle);
+    };
   }, []);
 
   return (
-    <div style={{ width: '100vw', height: '100vh', backgroundColor: '#030303', overflow: 'hidden' }}>
+    <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', backgroundColor: '#030303', overflow: 'hidden', zIndex: 0 }}>
       <Canvas 
         camera={{ position: [0, 0, 0.1], fov: 50 }}
         gl={{ antialias: true, alpha: true }}
@@ -834,6 +853,9 @@ export default function SystemsCore() {
           />
           <Vignette eskil={false} offset={0.1} darkness={1.1} />
         </EffectComposer>
+
+        {/* Live Performance Metrics via Terminal DevMode */}
+        {devMode && <StatsGl />}
       </Canvas>
     </div>
   );

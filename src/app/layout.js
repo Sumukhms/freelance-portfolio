@@ -27,6 +27,7 @@ const sora = Sora({ variable: "--font-sora", subsets: ["latin"] });
 const ibmPlex = IBM_Plex_Mono({ variable: "--font-ibm", subsets: ["latin"], weight: ["400", "500", "600"] });
 
 import { AgentChatbot } from "@/components/AgentChatbot";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 
 export const metadata = {
   title: "Sumukh M S — Full Stack Developer | Interactive Portfolio",
@@ -49,6 +50,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={fontVariables}>
       <body style={{ margin: 0, padding: 0, minHeight: '100vh', backgroundColor: '#0a0a0a' }}>
+        <ScrollProgress />
         <BootLoader />
         <TerminalOverlay />
         <AgentChatbot />
